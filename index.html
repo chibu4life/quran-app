@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A beautiful, modern Qur'an reading application with Arabic text, English translations, and audio recitations.">
+    <title>Al-Qur'an — The Noble Quran</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a7a4e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Al-Qur'an">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">☪</div>
+                <div class="logo-text">
+                    <h1>Al-Qur'an</h1>
+                    <p>The Noble Quran</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-search">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search surahs..." autocomplete="off">
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" id="surahList">
+            <!-- Surah list populated by JS -->
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="sidebar-btn" id="bookmarksBtn" title="Bookmarks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                <span>Bookmarks</span>
+            </button>
+            <button class="sidebar-btn" id="settingsBtn" title="Settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+                <span>Settings</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="surah-info" id="surahInfo">
+                <h2 id="currentSurahName">Select a Surah</h2>
+                <p id="currentSurahMeta"></p>
+            </div>
+            <div class="top-bar-actions">
+                <button class="icon-btn" id="themeToggle" title="Toggle theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <section class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-content">
+                <div class="welcome-icon">﷽</div>
+                <h2>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</h2>
+                <p class="welcome-translation">In the name of God, the Most Gracious, the Most Merciful</p>
+                <div class="welcome-ornament">❊ ❊ ❊</div>
+                <p class="welcome-subtitle">Select a surah from the sidebar to begin reading</p>
+                <div class="quick-links">
+                    <button class="quick-link" data-surah="1">
+                        <span class="ql-number">1</span>
+                        <span class="ql-name">Al-Faatiha</span>
+                    </button>
+                    <button class="quick-link" data-surah="36">
+                        <span class="ql-number">36</span>
+                        <span class="ql-name">Yaseen</span>
+                    </button>
+                    <button class="quick-link" data-surah="55">
+                        <span class="ql-number">55</span>
+                        <span class="ql-name">Ar-Rahmaan</span>
+                    </button>
+                    <button class="quick-link" data-surah="67">
+                        <span class="ql-number">67</span>
+                        <span class="ql-name">Al-Mulk</span>
+                    </button>
+                    <button class="quick-link" data-surah="112">
+                        <span class="ql-number">112</span>
+                        <span class="ql-name">Al-Ikhlaas</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verses Container -->
+        <section class="verses-container" id="versesContainer" style="display:none;">
+            <div class="surah-header-card" id="surahHeaderCard">
+                <div class="surah-header-ornament">❊</div>
+                <h2 class="surah-arabic-title" id="surahArabicTitle"></h2>
+                <p class="surah-english-title" id="surahEnglishTitle"></p>
+                <div class="surah-badge-row">
+                    <span class="badge" id="revelationBadge"></span>
+                    <span class="badge" id="ayahCountBadge"></span>
+                </div>
+                <div class="bismillah" id="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+            </div>
+            <div id="versesList" class="verses-list"></div>
+        </section>
+
+        <!-- Loading Screen -->
+        <section class="loading-screen" id="loadingScreen" style="display:none;">
+            <div class="loader-wrapper">
+                <div class="quran-loader">
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                    <div class="loader-text">Loading...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio Player Bar -->
+    <div class="audio-player" id="audioPlayer">
+        <div class="audio-info">
+            <span class="audio-surah" id="audioSurahName">No audio playing</span>
+            <span class="audio-ayah" id="audioAyahNum"></span>
+        </div>
+        <div class="audio-controls">
+            <button class="audio-btn" id="prevAyahBtn" title="Previous ayah">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                </svg>
+            </button>
+            <button class="audio-btn play-btn" id="playPauseBtn" title="Play/Pause">
+                <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                </svg>
+                <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+                    <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                </svg>
+            </button>
+            <button class="audio-btn" id="nextAyahBtn" title="Next ayah">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+                </svg>
+            </button>
+        </div>
+        <div class="audio-progress-wrapper">
+            <span class="audio-time" id="currentTime">0:00</span>
+            <input type="range" class="audio-progress" id="audioProgress" min="0" max="100" value="0">
+            <span class="audio-time" id="totalTime">0:00</span>
+        </div>
+    </div>
+
+    <!-- Bookmarks Panel -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+    <div class="side-panel" id="bookmarksPanel">
+        <div class="panel-header">
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="width:20px;height:20px;vertical-align:middle;margin-right:8px;">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+                Bookmarks
+            </h3>
+            <button class="panel-close" id="closeBmPanel">&times;</button>
+        </div>
+        <div class="panel-body" id="bookmarksList">
+            <p class="empty-state">No bookmarks yet. Tap the bookmark icon on any verse to save it.</p>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="side-panel" id="settingsPanel">
+        <div class="panel-header">
+            <h3>⚙ Settings</h3>
+            <button class="panel-close" id="closeSettingsPanel">&times;</button>
+        </div>
+        <div class="panel-body">
+            <div class="setting-group">
+                <label>Arabic Font Size</label>
+                <div class="font-size-control">
+                    <button class="font-btn" id="fontDecrease">A-</button>
+                    <span id="fontSizeDisplay">28px</span>
+                    <button class="font-btn" id="fontIncrease">A+</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label>Translation Font Size</label>
+                <div class="font-size-control">
+                    <button class="font-btn" id="transFontDecrease">A-</button>
+                    <span id="transFontSizeDisplay">16px</span>
+                    <button class="font-btn" id="transFontIncrease">A+</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label>Theme</label>
+                <div class="theme-toggle-group">
+                    <button class="theme-opt active" id="darkThemeBtn" data-theme="dark">🌙 Dark</button>
+                    <button class="theme-opt" id="lightThemeBtn" data-theme="light">☀ Light</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioElement" preload="none"></audio>
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
