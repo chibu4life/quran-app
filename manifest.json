@@ -2,7 +2,7 @@
     "name": "Al-Qur'an — The Noble Quran",
     "short_name": "Al-Qur'an",
     "description": "A beautiful, modern Qur'an reading app with Arabic text, English translations, and audio recitations.",
-    "start_url": "/index.html",
+    "start_url": "./",
     "display": "standalone",
     "orientation": "portrait",
     "background_color": "#0a0f1a",

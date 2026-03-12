@@ -98,7 +98,6 @@
         <section class="welcome-screen" id="welcomeScreen">
             <div class="welcome-content">
                 <div class="welcome-icon">﷽</div>
-                <h2>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</h2>
                 <p class="welcome-translation">In the name of God, the Most Gracious, the Most Merciful</p>
                 <div class="welcome-ornament">❊ ❊ ❊</div>
                 <p class="welcome-subtitle">Select a surah from the sidebar to begin reading</p>
@@ -245,7 +244,7 @@
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
+                navigator.serviceWorker.register('./sw.js')
                     .then(reg => console.log('Service Worker registered:', reg.scope))
                     .catch(err => console.log('SW registration failed:', err));
             });

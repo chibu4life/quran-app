@@ -129,6 +129,14 @@ async function loadSurah(number) {
         const arabicEdition = data[0];
         const englishEdition = data[1];
 
+        // Fix double Bismillah by stripping it from the first ayah's text
+        if (number !== 1 && number !== 9) {
+            const bismillahUthmani = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ";
+            if (arabicEdition.ayahs[0].text.startsWith(bismillahUthmani)) {
+                arabicEdition.ayahs[0].text = arabicEdition.ayahs[0].text.replace(bismillahUthmani, '');
+            }
+        }
+
         state.currentSurah = arabicEdition;
         state.currentArabicVerses = arabicEdition.ayahs;
         state.currentTranslationVerses = englishEdition.ayahs;
